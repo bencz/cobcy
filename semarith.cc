@@ -17,7 +17,7 @@ void GenMove (void)
     auto edest = PopStatement();	// destinations first, source last
     if (edest.empty())
 	return;
-    reverse (edest);
+    reverse (edest.begin(), edest.end());
     auto esrc = PopIdentifier();
 
     for (auto& d : edest) {
@@ -114,9 +114,9 @@ void GenCompute (void)
 	    case SE_Identifier:
 		// i > 0 because we only want casting on the righthand side
 		//	entry 0 is the variable where stuff will be placed
-		if (RoundResult && &p != prms.begin())
+		if (RoundResult && &p != prms.data())
 		    codef << "(double)";
-		PrintIdentifier (p.ident, codef);
+		PrintIdentifier (p.ident.c_str(), codef);
 		break;
 	    case SE_Operator:
 		switch (p.opkind) {

@@ -26,7 +26,7 @@ seds=[s/ -std=c/ -march=native -std=c/]
 progs="CC=gcc CC=clang CC=cc CXX=g++ CXX=clang++ CXX=c++ AR=ar RANLIB=ranlib RANLIB=touch INSTALL=install FLEX=flex BISON=bison"
 
 # Required dependencies
-pkgs="ncurses ustl"
+pkgs="ncurses"
 
 # Automatic vars
 [ -d .git ] && pkg_verstr=`git describe --always`

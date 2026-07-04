@@ -11,14 +11,14 @@ class PictureType : public CobolSymbol {
 public:
 			PictureType (void);
     uint32_t		Set (const char* NewPicture);
-    void		GenTypePrefix (ostringstream& os) const;
-    void		GenTypeSuffix (ostringstream& os) const;
-    void		GenReadFunction (ostringstream& os) const;
-    void		GenWriteFunction (ostringstream& os) const;
-    void		GenSignature (ostringstream& os) const;
-    bool		GenCastFrom (ostringstream& os, const PictureType& pic) const;
-    bool		GenCastTo (ostringstream& os, const PictureType& pic) const;
-    virtual void	text_write (ostringstream& os) const override;
+    void		GenTypePrefix (ostream& os) const;
+    void		GenTypeSuffix (ostream& os) const;
+    void		GenReadFunction (ostream& os) const;
+    void		GenWriteFunction (ostream& os) const;
+    void		GenSignature (ostream& os) const;
+    bool		GenCastFrom (ostream& os, const PictureType& pic) const;
+    bool		GenCastTo (ostream& os, const PictureType& pic) const;
+    virtual void	text_write (ostream& os) const override;
     virtual CobolSymbolType	Kind (void) const override { return CS_Picture; }
     inline bool		IsNumeric (void) const	{ return _kind == Integer || _kind == Float; }
     inline uint32_t	GetSize (void) const	{ return Size; }

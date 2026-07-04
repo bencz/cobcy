@@ -12,19 +12,19 @@ CobolLabel::CobolLabel (void)
 {
 }
 
-void CobolLabel::GenPrototype (ostringstream& os) const
+void CobolLabel::GenPrototype (ostream& os) const
 {
     os << "static int " << *this << " (void);\n";
 }
 
-void CobolLabel::GenDeclare (ostringstream& os) const
+void CobolLabel::GenDeclare (ostream& os) const
 {
     os << "static int " << *this << " (void)\n";
     BeginCompound();
     os << *this << ": UNUSED\n";
 }
 
-void CobolLabel::GenJump (ostringstream& os, const CobolLabel* dest) const
+void CobolLabel::GenJump (ostream& os, const CobolLabel* dest) const
 {
     GenIndent();
     // If in jumping to the top of the current paragraph, use goto.

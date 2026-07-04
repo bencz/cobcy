@@ -7,21 +7,25 @@
 #include "semtypes.h"
 #include "symbase.h"
 
+// printf-style formatting into a std::string (replaces uSTL string::(v)format)
+string vstringf (const char* fmt, va_list args) __attribute__((__format__(__printf__, 1, 0)));
+string stringf (const char* fmt, ...) __attribute__((__format__(__printf__, 1, 2)));
+
 void WriteError (const char* fmt, ...) noexcept __attribute__((__format__(__printf__, 1, 2)));
 void WriteWarning (const char* fmt, ...) noexcept __attribute__((__format__(__printf__, 1, 2)));
 void NIY (const char* str);
-void GenComment (ostringstream& os, const char* fmt, ...) __attribute__((__format__(__printf__, 2, 3)));
+void GenComment (ostream& os, const char* fmt, ...) __attribute__((__format__(__printf__, 2, 3)));
 bool ErrorOccured (void);
-void PrintConstant (const StackEntry& entry, ostringstream& os);
-void PrintIdentifier (const char* id, ostringstream& os);
+void PrintConstant (const StackEntry& entry, ostream& os);
+void PrintIdentifier (const char* id, ostream& os);
 void GenIndent (void);
 StackEntry PopIdentifier (void);
 vector<StackEntry> PopStatement (void);
 void Push (StackEntryKind kind);
 #ifndef NDEBUG
-void PrintStackEntry (StackEntry * se);
+void PrintStackEntry (const StackEntry& se);
 void PrintStack (void);
-#define	DTRACE(...)	if (g_Config.GenDebug) cerr.format (__VA_ARGS__)
+#define	DTRACE(...)	if (g_Config.GenDebug) cerr << stringf (__VA_ARGS__)
 #else
 #define DTRACE(...)	do {} while(false)
 #endif

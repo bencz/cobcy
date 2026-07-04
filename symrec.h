@@ -13,11 +13,11 @@ public:
 				CobolRecord (void);
     void			AddChild (const CobolData* NewChild);
     virtual CobolSymbolType	Kind (void) const override { return CS_Record; }
-    void			GenDeclareBegin (ostringstream& os) const;
-    void			GenDeclareEnd (ostringstream& os) const;
-    virtual void		GenRead (ostringstream& os, const char* stream) const override;
-    virtual void		GenWrite (ostringstream& os, const char* stream) const override;
-    virtual void		GenSignature (ostringstream& os) const override;
+    void			GenDeclareBegin (ostream& os) const;
+    void			GenDeclareEnd (ostream& os) const;
+    virtual void		GenRead (ostream& os, const char* stream) const override;
+    virtual void		GenWrite (ostream& os, const char* stream) const override;
+    virtual void		GenSignature (ostream& os) const override;
 private:
     vector<const CobolData*>	_fields;
 };

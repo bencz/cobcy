@@ -34,7 +34,7 @@ public:
     inline auto&	GetFullCName (void) const	{ return _cNameFull; }
     void		SetParent (const char* pname);
     virtual CobolSymbolType	Kind (void) const	{ return CS_Undefined; }
-    virtual void	text_write (ostringstream& os) const;
+    virtual void	text_write (ostream& os) const;
 private:
     string		_prefix;
     string		_cobolName;	// Cobol name
@@ -42,6 +42,13 @@ private:
     string		_cName;		// C name
     string		_cNameFull;	// C name with prefix
 };
+
+/// Writes any symbol to a text stream via its virtual text_write.
+inline ostream& operator<< (ostream& os, const CobolSymbol& sym)
+{
+    sym.text_write (os);
+    return os;
+}
 
 class SymbolTable {
 public:

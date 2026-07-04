@@ -96,7 +96,6 @@ void EndProgram (void)
 {
     if (ErrorOccured())
 	return;
-    string outfile = declf.str();
-    outfile += codef.str();
-    outfile.write_file (g_Config.CodeFile);
+    ofstream outfile (g_Config.CodeFile.c_str(), ios::binary | ios::trunc);
+    outfile << declf.str() << codef.str();
 }

@@ -17,10 +17,10 @@
 /// they developed for COBOL by any chance?
 class CobolFile : public CobolSymbol {
 private:
-    void			GenRecordSignature (ostringstream& os) const;
-    void			GenKeySignature (ostringstream& os) const;
-    void			WriteIndexCName (ostringstream& os) const;
-    void			WriteOpenMode (ostringstream& os, OpenModeType mode) const;
+    void			GenRecordSignature (ostream& os) const;
+    void			GenKeySignature (ostream& os) const;
+    void			WriteIndexCName (ostream& os) const;
+    void			WriteOpenMode (ostream& os, OpenModeType mode) const;
 
 public:
 				CobolFile (void);
@@ -36,19 +36,19 @@ public:
     void			SetUnlinkOnClose (bool NewFlag)		{ UnlinkOnClose = NewFlag; }
 
     void			AssociateRecord (void) const;
-    virtual void		text_write (ostringstream& os) const override;
+    virtual void		text_write (ostream& os) const override;
 
-    void			GenDeclare (ostringstream& os) const;
-    void			GenOpen (ostringstream& os, OpenModeType mode);
-    void			GenFlush (ostringstream& os) const;
-    void			GenSeek (ostringstream& os) const;
-    void			GenClose (ostringstream& os);
-    void			GenEOFCheck (ostringstream& os) const;
-    void			GenWriteData (ostringstream& os, const CobolData* data = nullptr) const;
-    void			GenReadData (ostringstream& os, const CobolData* data = nullptr) const;
-    void			GenWriteEnd (ostringstream& os) const;
-    void			GenReadEnd (ostringstream& os) const;
-    void			GenSetupForAppend (ostringstream& os) const;
+    void			GenDeclare (ostream& os) const;
+    void			GenOpen (ostream& os, OpenModeType mode);
+    void			GenFlush (ostream& os) const;
+    void			GenSeek (ostream& os) const;
+    void			GenClose (ostream& os);
+    void			GenEOFCheck (ostream& os) const;
+    void			GenWriteData (ostream& os, const CobolData* data = nullptr) const;
+    void			GenReadData (ostream& os, const CobolData* data = nullptr) const;
+    void			GenWriteEnd (ostream& os) const;
+    void			GenReadEnd (ostream& os) const;
+    void			GenSetupForAppend (ostream& os) const;
 private:
     string			_dataFileName;
     string			_indexFileName;

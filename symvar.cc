@@ -14,7 +14,7 @@ extern bool RoundResult;
 
 //-----------------------------------------------
 
-void CobolVar::GenDeclare (ostringstream& os) const
+void CobolVar::GenDeclare (ostream& os) const
 {
     GenIndent();
     if (!NestingLevel)
@@ -27,7 +27,7 @@ void CobolVar::GenDeclare (ostringstream& os) const
     os << ";\n";
 }
 
-void CobolVar::GenRead (ostringstream& os, const char* stream) const
+void CobolVar::GenRead (ostream& os, const char* stream) const
 {
     #ifndef NDEBUG
 	if (g_Config.GenDebug)
@@ -41,7 +41,7 @@ void CobolVar::GenRead (ostringstream& os, const char* stream) const
     os << *this << ", \"" << Picture << "\");\n";
 }
 
-void CobolVar::GenWrite (ostringstream& os, const char* stream) const
+void CobolVar::GenWrite (ostream& os, const char* stream) const
 {
     #ifndef NDEBUG
 	if (g_Config.GenDebug)
@@ -54,7 +54,7 @@ void CobolVar::GenWrite (ostringstream& os, const char* stream) const
 }
 
 // Move for two variables
-void CobolVar::GenMove (ostringstream& os, const CobolVar* data) const
+void CobolVar::GenMove (ostream& os, const CobolVar* data) const
 {
     // Indent, as usual
     GenIndent();
@@ -80,7 +80,7 @@ void CobolVar::GenMove (ostringstream& os, const CobolVar* data) const
 	WriteError ("Incompatible types for assignment");
 }
 
-void CobolVar::GenMove (ostringstream& os, const CobolConstant& data) const
+void CobolVar::GenMove (ostream& os, const CobolConstant& data) const
 {
     if (Picture.IsNumeric() && !data.IsNumeric()) {
 	WriteError ("cannot cast constants (yet)");
@@ -97,7 +97,7 @@ void CobolVar::GenMove (ostringstream& os, const CobolConstant& data) const
 }
 
 // This should get both constants and variables
-void CobolVar::GenArith (ostringstream& os, const CobolSymbol* op1, const CobolSymbol* op2, char opc) const
+void CobolVar::GenArith (ostream& os, const CobolSymbol* op1, const CobolSymbol* op2, char opc) const
 {
     if (Picture.IsNumeric()) {
 	// Generate a division by zero check
@@ -130,13 +130,13 @@ void CobolVar::GenArith (ostringstream& os, const CobolSymbol* op1, const CobolS
 	WriteError ("arithmetic is for numbers");
 }
 
-void CobolVar::GenSignature (ostringstream& os) const
+void CobolVar::GenSignature (ostream& os) const
 {
     os << " " << GetCName();
     Picture.GenSignature (os);
 }
 
-void CobolVar::GenCharCast (ostringstream& os) const
+void CobolVar::GenCharCast (ostream& os) const
 {
     PictureType CharPic;
 

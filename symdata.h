@@ -15,11 +15,11 @@ public:
     inline auto		GetDeclLevel (void) const		{ return DeclLevel; }
     void		AssociateWithStream (const CobolFile* NewStream);
     auto		GetStream (void) const			{ return AssociatedStream; }
-    virtual void	GenRead (ostringstream&, const char*) const	{ assert (!"This data type is not readable"); };
-    virtual void	GenWrite (ostringstream&, const char*) const	{ assert (!"This data type is not writable"); };
-    virtual void	GenSignature (ostringstream&) const		{ assert (!"This data type has no signature"); };
-    void		GenRead (ostringstream& os) const;
-    void		GenWrite (ostringstream& os) const;
+    virtual void	GenRead (ostream&, const char*) const	{ assert (!"This data type is not readable"); };
+    virtual void	GenWrite (ostream&, const char*) const	{ assert (!"This data type is not writable"); };
+    virtual void	GenSignature (ostream&) const		{ assert (!"This data type has no signature"); };
+    void		GenRead (ostream& os) const;
+    void		GenWrite (ostream& os) const;
     inline uint32_t	GetSize (void) const			{ return CSize; }
 protected:
     uint32_t		CSize;

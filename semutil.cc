@@ -20,20 +20,41 @@ extern bool CodeBegan;
 
 static bool s_ErrorFlag = false;
 
+string vstringf (const char* fmt, va_list args)
+{
+    va_list args2;
+    va_copy (args2, args);
+    int n = vsnprintf (nullptr, 0, fmt, args2);
+    va_end (args2);
+    if (n < 0)
+	return string();
+    string str (n, '\0');
+    vsnprintf (&str[0], n + 1, fmt, args);
+    return str;
+}
+
+string stringf (const char* fmt, ...)
+{
+    va_list args;
+    va_start (args, fmt);
+    string str = vstringf (fmt, args);
+    va_end (args);
+    return str;
+}
+
 void WriteError (const char* fmt, ...) noexcept
 {
     try {
 	va_list args;
 	va_start (args, fmt);
-	string str;
-	str.vformat (fmt, args);
+	string str = vstringf (fmt, args);
 	va_end (args);
 
 	if (CodeBegan && CurPar) {
-	    cerr.format ("%s:%d: in paragraph ", g_Config.SourceFile.c_str(), CurrentLine);
+	    cerr << stringf ("%s:%d: in paragraph ", g_Config.SourceFile.c_str(), CurrentLine);
 	    cerr << *CurPar << ":\n";
 	}
-	cerr.format ("%s:%d: error: %s.\n", g_Config.SourceFile.c_str(), CurrentLine, str.c_str());
+	cerr << stringf ("%s:%d: error: %s.\n", g_Config.SourceFile.c_str(), CurrentLine, str.c_str());
 	#ifndef NDEBUG
 	    if (g_Config.GenDebug)
 		PrintStack();
@@ -47,15 +68,14 @@ void WriteWarning (const char* fmt, ...) noexcept
     try {
 	va_list args;
 	va_start (args, fmt);
-	string str;
-	str.vformat (fmt, args);
+	string str = vstringf (fmt, args);
 	va_end (args);
 
 	if (CodeBegan && CurPar) {
-	    cerr.format ("%s:%d: in paragraph: ", g_Config.SourceFile.c_str(), CurrentLine);
+	    cerr << stringf ("%s:%d: in paragraph: ", g_Config.SourceFile.c_str(), CurrentLine);
 	    cerr << *CurPar << ":\n";
 	}
-	cerr.format ("%s:%d: warning: %s.\n", g_Config.SourceFile.c_str(), CurrentLine, str.c_str());
+	cerr << stringf ("%s:%d: warning: %s.\n", g_Config.SourceFile.c_str(), CurrentLine, str.c_str());
 	#ifndef NDEBUG
 	    if (g_Config.GenDebug)
 		PrintStack();
@@ -85,9 +105,9 @@ void PrintStackEntry (const StackEntry& se)
 void PrintStack (void)
 {
     cerr << "Stack:\n";
-    eachfor (auto, i, g_Tokens) {
+    for (const auto& i : g_Tokens) {
 	cerr << "\t";
-	PrintStackEntry (*i);
+	PrintStackEntry (i);
 	cerr << "\n";
     }
 }
@@ -99,14 +119,13 @@ void NIY (const char* str)
     WriteWarning ("%s is unimplemented", str);
 }
 
-void GenComment (ostringstream& os, const char* fmt, ...)
+void GenComment (ostream& os, const char* fmt, ...)
 {
     va_list args;
     va_start (args, fmt);
-    string str;
-    str.vformat (fmt, args);
+    string str = vstringf (fmt, args);
     va_end (args);
-    os.format ("// %s\n", str.c_str());
+    os << "// " << str << "\n";
 }
 
 bool ErrorOccured (void)
@@ -118,13 +137,13 @@ bool ErrorOccured (void)
     return s_ErrorFlag;
 }
 
-void PrintConstant (const StackEntry& entry, ostringstream& os)
+void PrintConstant (const StackEntry& entry, ostream& os)
 {
     CobolConstant ctp = entry;	// Just to keep all the stuff in one place
     os << ctp;
 }
 
-void PrintIdentifier (const char* id, ostringstream& os)
+void PrintIdentifier (const char* id, ostream& os)
 {
     auto sym = LookupIdentifier<CobolSymbol> (id);
     if (sym)
@@ -164,7 +183,7 @@ void GenIndent (void)
 
 void Push (StackEntryKind kind)
 {
-    g_Tokens.push_back();
+    g_Tokens.emplace_back();
     auto& e = g_Tokens.back();
     e.kind = kind;
     e.fval = e.ival = 0;

@@ -15,15 +15,15 @@ public:
     void		SetPicture (const char* pic)	{ CSize = Picture.Set (pic); }
     virtual CobolSymbolType	Kind (void) const override	{ return CS_Variable; }
     inline bool		IsNumeric (void) const			{ return Picture.IsNumeric(); }
-    void		GenDeclare (ostringstream& os) const;
-    void		GenMove (ostringstream& os, const CobolVar* data) const;
-    void		GenMove (ostringstream& os, const CobolConstant& data) const;
-    void		GenArith (ostringstream& os, const CobolSymbol* op1, const CobolSymbol* op2, char op) const;
-    void		GenCharCast (ostringstream& os) const;
-    virtual void	GenRead (ostringstream& os, const char* stream) const override;
-    virtual void	GenWrite (ostringstream& os, const char* stream) const override;
-    virtual void	GenSignature (ostringstream& os) const override;
-    inline void		WritePicture (ostringstream& os) const	{ os << Picture; }
+    void		GenDeclare (ostream& os) const;
+    void		GenMove (ostream& os, const CobolVar* data) const;
+    void		GenMove (ostream& os, const CobolConstant& data) const;
+    void		GenArith (ostream& os, const CobolSymbol* op1, const CobolSymbol* op2, char op) const;
+    void		GenCharCast (ostream& os) const;
+    virtual void	GenRead (ostream& os, const char* stream) const override;
+    virtual void	GenWrite (ostream& os, const char* stream) const override;
+    virtual void	GenSignature (ostream& os) const override;
+    inline void		WritePicture (ostream& os) const	{ os << Picture; }
 protected:
     PictureType		Picture;
 };

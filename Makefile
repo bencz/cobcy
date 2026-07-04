@@ -26,7 +26,7 @@ all:	${exe}
 
 ${exe}:	${objs}
 	@echo "Linking $@ ..."
-	@${CC} ${ldflags} -o $@ $^ ${libs}
+	@${CXX} ${ldflags} -o $@ $^ ${libs}
 
 $O%.o:	%.cc
 	@echo "    Compiling $< ..."

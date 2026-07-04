@@ -6,6 +6,7 @@
 #include "semextern.h"
 #include <unistd.h>
 #include <stdio.h>
+#include <string.h>
 #include <signal.h>
 
 //----------------------------------------------------------------------
@@ -70,8 +71,8 @@ int Cobcy::Run (void)
 	return EXIT_FAILURE;
     }
     DTRACE ("Compiling %s into %s\n", g_Config.SourceFile.c_str(), g_Config.CodeFile.c_str());
-    if (!(yyin = fopen (g_Config.SourceFile, "r"))) {
-	cerr.format ("Error: could not open source file \"%s\"\n", g_Config.SourceFile.c_str());
+    if (!(yyin = fopen (g_Config.SourceFile.c_str(), "r"))) {
+	cerr << "Error: could not open source file \"" << g_Config.SourceFile << "\"\n";
 	return EXIT_FAILURE;
     } else
 	DTRACE ("Compiling %s ...\n", g_Config.SourceFile.c_str());
@@ -88,10 +89,6 @@ static void OnSignal (int sig) noexcept
     static atomic_flag doubleSignal = ATOMIC_FLAG_INIT;
     bool bFirst = !doubleSignal.test_and_set();
     WriteError (strsignal(sig));
-    #ifndef NDEBUG
-	if (bFirst)
-	    try { CBacktrace bt; cerr << bt; } catch (...) {}
-    #endif
     enum { qc_ShellSignalQuitOffset = 128 };
     auto exitCode = sig + qc_ShellSignalQuitOffset;
     if (bFirst)
@@ -108,13 +105,6 @@ static void OnTerminate (void) noexcept
     exit (EXIT_FAILURE);
 }
 
-/// Called when an exception violates a throw specification.
-static void OnUnexpected (void) noexcept
-{
-    WriteError ("unexpected exception caught");
-    OnTerminate();
-}
-
 /// Installs OnSignal as handler for signals.
 static void InstallCleanupHandlers (void) noexcept
 {
@@ -123,10 +113,9 @@ static void InstallCleanupHandlers (void) noexcept
 	SIGIOT, SIGBUS,  SIGFPE,  SIGSEGV, SIGTERM,
 	SIGIO,  SIGCHLD
     };
-    for (auto i = 0u; i < VectorSize(c_Signals); ++i)
-	signal (c_Signals[i], OnSignal);
+    for (auto sig : c_Signals)
+	signal (sig, OnSignal);
     std::set_terminate (OnTerminate);
-    std::set_unexpected (OnUnexpected);
 }
 
 //}}}-------------------------------------------------------------------
@@ -141,10 +130,7 @@ int main (int argc, char* const* argv)
 	app.ProcessArgs (argc, argv);
 	ec = app.Run();
     } catch (exception& e) {
-	cerr.format ("Error: %s\n", e.what());
-	#ifndef NDEBUG
-	    cerr << e.backtrace();
-	#endif
+	cerr << "Error: " << e.what() << "\n";
     }
     return ec;
 }

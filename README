@@ -33,7 +33,7 @@ QuickStart:
 you need gcc 4.7 for c++14 support
     (for cobcy itself, the COBOL is compiled to c99)
 
-download and install uSTL library from https://github.com/msharov/ustl
+the only external dependency is ncurses (plus flex/bison to build)
 
 ./configure && make
 compile things using 'cobcy -o program.c program.cob'

@@ -57,7 +57,7 @@ void DeclareRecordLevel (void)
     if (NoPicture) {
 	DTRACE ("Declaring record %s, dl = %d\n", newSymbol.name.c_str(), newSymbol.level);
 	auto newRec = g_Symbols.emplace<CobolRecord> (newSymbol.name);
-	newRec->SetName (newSymbol.name);
+	newRec->SetName (newSymbol.name.c_str());
 	newRec->SetDeclLevel (newSymbol.level);
 
 	// Close all finished parent records
@@ -67,7 +67,7 @@ void DeclareRecordLevel (void)
 	if (s_ParentRecord) {
 	    // If the parent record is still not nullptr, it is a parent of this
 	    // line. To keep the child happy, tell it who the parent will be.
-	    newRec->SetParent (s_ParentRecord->GetName());
+	    newRec->SetParent (s_ParentRecord->GetName().c_str());
 	    // Since this is a record, start a new parent scope
 	    s_NestedRecordList.push_back (s_ParentRecord);
 	} else { // No parent = I am parent
@@ -86,9 +86,9 @@ void DeclareRecordLevel (void)
     } else {
 	DTRACE ("Declaring variable %s, dl = %d\n", newSymbol.name.c_str(), newSymbol.level);
 	auto newVar = g_Symbols.emplace<CobolVar> (newSymbol.name);
-	newVar->SetName (newSymbol.name);
+	newVar->SetName (newSymbol.name.c_str());
 	newVar->SetDeclLevel (newSymbol.level);
-	newVar->SetPicture (newSymbol.picture);
+	newVar->SetPicture (newSymbol.picture.c_str());
 
 	// Close all finished parent records
 	CloseScopeLevels (newSymbol.level);
@@ -98,7 +98,7 @@ void DeclareRecordLevel (void)
 
 	// If parent is not nobody, tell it about it
 	if (s_ParentRecord) { // Adopt this variable.
-	    newVar->SetParent (s_ParentRecord->GetName());
+	    newVar->SetParent (s_ParentRecord->GetName().c_str());
 	    s_ParentRecord->AddChild (newVar);
 	} else {
 	    newVar->SetParent (nullptr);
@@ -121,7 +121,7 @@ void CloseScopeLevels (uint32_t LastLevel)
 	s_ParentRecord = s_NestedRecordList.back();
 	s_NestedRecordList.pop_back();
 	if (s_ParentRecord) {
-	    ChildRecord->SetParent (s_ParentRecord->GetName());
+	    ChildRecord->SetParent (s_ParentRecord->GetName().c_str());
 	    s_ParentRecord->AddChild (ChildRecord);
 	}
     }
@@ -169,7 +169,7 @@ void DeclareSpecialName (void)
 
     DTRACE ("DBG: Declaring special name %s = %s\n", name.ident.c_str(), dev.ident.c_str());
     auto devf = g_Symbols.emplace<CobolFile> (name.ident);
-    devf->SetName (name.ident);
+    devf->SetName (name.ident.c_str());
     SFQueue.push_back (devf);
 
     if (dev.ident == "printer") {
@@ -179,7 +179,7 @@ void DeclareSpecialName (void)
 	devf->SetAccessMode (AM_Sequential);
 	devf->SetUnlinkOnClose (true);
     } else
-	devf->SetFilename (dev.ident);
+	devf->SetFilename (dev.ident.c_str());
 
     // Declaration is here because it will not be mentioned again
     devf->GenDeclare (codef);

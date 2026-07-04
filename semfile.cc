@@ -26,16 +26,16 @@ void BeginFileDecl (void)
     auto filename = PopIdentifier();	// First the file name
     auto fd = PopIdentifier();		// File descriptor name
     auto f = g_Symbols.emplace<CobolFile> (fd.ident);
-    f->SetName (fd.ident);
+    f->SetName (fd.ident.c_str());
     // Printer is a special file: spool and print on close
-    if (strcmp (filename.ident, "printer") == 0) {
+    if (strcmp (filename.ident.c_str(), "printer") == 0) {
 	f->SetFilename (PRINTER_SPOOL_FILE);
 	f->SetFlushCommand (PRINTER_COMMAND);
 	f->SetOrganization (ORG_Sequential);
 	f->SetAccessMode (AM_Sequential);
 	f->SetUnlinkOnClose (true);
     } else
-	f->SetFilename (filename.ident);
+	f->SetFilename (filename.ident.c_str());
     s_FileToSelect = f;
 }
 
@@ -52,8 +52,8 @@ void GenFileDesc (void)
     if (!f)
 	return WriteError ("Cannot create unselected file descriptor");
     DTRACE ("Declaring new file descriptor %s\n", fid.ident.c_str());
-    if (strlen (filename.ident) > 0)
-	f->SetFilename (filename.ident);
+    if (strlen (filename.ident.c_str()) > 0)
+	f->SetFilename (filename.ident.c_str());
     s_FDInit.push_back (f);
 
     if (s_FileToAssociate)
@@ -71,7 +71,7 @@ void AssociateFileRecord (void)
 	return;
     auto& e = g_Tokens.back();		// The record is not fully defined at this point, so do not pop
     DTRACE ("\tAssociating record %s to %s\n", e.ident.c_str(), s_FileToAssociate->GetFullCName().c_str());
-    s_FileToAssociate->SetRecord (e.ident);
+    s_FileToAssociate->SetRecord (e.ident.c_str());
     s_FileToAssociate = nullptr;	// Only associate the first record. All the others are not associated.
 }
 
@@ -175,7 +175,7 @@ void SetFileStatus (void)
     if (!s_FileToSelect)
 	return WriteError ("setting status variable for nonexistant file");
     auto e = PopIdentifier();
-    s_FileToSelect->SetStatusVar (e.ident);
+    s_FileToSelect->SetStatusVar (e.ident.c_str());
 }
 
 void SetAccessMode (AccessModeType mode)
@@ -196,7 +196,7 @@ void SetRelativeKey (void)
 {
     if (!s_FileToSelect)
 	return WriteError ("setting relative key for nonexistant file");
-    s_FileToSelect->SetKey (g_Tokens.back().ident);
+    s_FileToSelect->SetKey (g_Tokens.back().ident.c_str());
     s_FileToSelect = nullptr;
 }
 
@@ -205,7 +205,7 @@ void SetRecordKey (void)
     if (!s_FileToSelect)
 	return WriteError ("setting record key for nonexistant file");
     auto e = PopIdentifier();
-    s_FileToSelect->SetKey (e.ident);
+    s_FileToSelect->SetKey (e.ident.c_str());
 }
 
 // Printer spool for example...

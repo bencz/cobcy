@@ -73,14 +73,14 @@ void GenDisplay (void)
 	    auto attr = LookupIdentifier<CobolData> (e.ident);
 	    if (!attr)
 		return;
-	    attr->GenWrite (codef, s_DisplayOutput);
+	    attr->GenWrite (codef, s_DisplayOutput.c_str());
 	} else {
 	    CobolConstant ce = e;
-	    ce.GenWrite (codef, s_DisplayOutput);
+	    ce.GenWrite (codef, s_DisplayOutput.c_str());
 	}
     }
     if (!s_NoAdvancing)
-	CobolConstant("\\n").GenWrite (codef, s_DisplayOutput);
+	CobolConstant("\\n").GenWrite (codef, s_DisplayOutput.c_str());
     else
 	s_NoAdvancing = false;
 }

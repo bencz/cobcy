@@ -20,8 +20,8 @@ public:
     CobolConstant&		operator= (double fval);
     CobolConstant&		operator= (const StackEntry& se);
     virtual CobolSymbolType	Kind (void) const override { return CS_Constant; }
-    virtual void		text_write (ostringstream& os) const override;
-    void			GenWrite (ostringstream& os, const char* stream) const;
+    virtual void		text_write (ostream& os) const override;
+    void			GenWrite (ostream& os, const char* stream) const;
     inline bool			IsNumeric (void) const	{ return _kind == CC_Integer || _kind == CC_Float; }
 protected:
     enum EKind {

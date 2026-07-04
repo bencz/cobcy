@@ -72,25 +72,27 @@ CobolConstant& CobolConstant::operator= (const StackEntry& e)
 	case SE_Bool:
 	case SE_Integer:operator= (e.ival); break;
 	case SE_Float:	operator= (e.fval); break;
-	case SE_String:	operator= (e.ident); break;
+	case SE_String:	operator= (e.ident.c_str()); break;
 	case SE_Quote:	operator= ("\\\""); break;
 	default:	break;
     };
     return *this;
 }
 
-void CobolConstant::text_write (ostringstream& os) const
+void CobolConstant::text_write (ostream& os) const
 {
     switch (_kind) {
 	case CC_String:		os << "\"" << _cval << "\"";	break;
 	case CC_Integer:	os << _ival;	break;
-	case CC_Float:		os << _fval;	break;
+	// uSTL's text ostream rendered doubles with two fixed decimals
+	// (12.3 -> "12.30"); keep that here so numeric literals match.
+	case CC_Float:		os << stringf ("%.2f", _fval);	break;
 	default:		WriteError ("constant type %u unknown for writing", _kind);
 				break;
     }
 }
 
-void CobolConstant::GenWrite (ostringstream& os, const char* stream) const
+void CobolConstant::GenWrite (ostream& os, const char* stream) const
 {
     GenIndent();
     if (!strcmp (stream, "stdout"))
@@ -100,7 +102,7 @@ void CobolConstant::GenWrite (ostringstream& os, const char* stream) const
     switch (_kind) {
 	case CC_String:		os << _cval;	break;
 	case CC_Integer:	os << _ival;	break;
-	case CC_Float:		os << _fval;	break;
+	case CC_Float:		os << stringf ("%.2f", _fval);	break;
 	default:		WriteError ("constant type %u unknown for writing", _kind);
 				break;
     }

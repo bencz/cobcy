@@ -18,12 +18,12 @@ void CobolData::AssociateWithStream (const CobolFile* NewStream)
     AssociatedStream = NewStream;
 }
 
-void CobolData::GenRead (ostringstream& os) const
+void CobolData::GenRead (ostream& os) const
 {
-    GenRead (os, AssociatedStream->GetFullCName());
+    GenRead (os, AssociatedStream->GetFullCName().c_str());
 }
 
-void CobolData::GenWrite (ostringstream& os) const
+void CobolData::GenWrite (ostream& os) const
 {
-    GenWrite (os, AssociatedStream->GetFullCName());
+    GenWrite (os, AssociatedStream->GetFullCName().c_str());
 }

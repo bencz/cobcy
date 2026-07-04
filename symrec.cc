@@ -17,7 +17,7 @@ void CobolRecord::AddChild (const CobolData* NewChild)
     CSize += NewChild->GetSize();
 }
 
-void CobolRecord::GenDeclareBegin (ostringstream& os) const
+void CobolRecord::GenDeclareBegin (ostream& os) const
 {
     GenIndent();
     if (!NestingLevel)
@@ -25,7 +25,7 @@ void CobolRecord::GenDeclareBegin (ostringstream& os) const
     os << "struct {\n";
 }
 
-void CobolRecord::GenDeclareEnd (ostringstream& os) const
+void CobolRecord::GenDeclareEnd (ostream& os) const
 {
     GenIndent();
     os << "} " << GetCName();
@@ -34,7 +34,7 @@ void CobolRecord::GenDeclareEnd (ostringstream& os) const
     os << ";\n";
 }
 
-void CobolRecord::GenRead (ostringstream& os, const char* stream) const
+void CobolRecord::GenRead (ostream& os, const char* stream) const
 {
     #ifndef NDEBUG
 	if (g_Config.GenDebug)
@@ -49,7 +49,7 @@ void CobolRecord::GenRead (ostringstream& os, const char* stream) const
     }
 }
 
-void CobolRecord::GenWrite (ostringstream& os, const char* stream) const
+void CobolRecord::GenWrite (ostream& os, const char* stream) const
 {
     #ifndef NDEBUG
 	if (g_Config.GenDebug)
@@ -64,7 +64,7 @@ void CobolRecord::GenWrite (ostringstream& os, const char* stream) const
     }
 }
 
-void CobolRecord::GenSignature (ostringstream& os) const
+void CobolRecord::GenSignature (ostream& os) const
 {
     #ifndef NDEBUG
 	if (g_Config.GenDebug)

@@ -71,7 +71,7 @@ uint32_t PictureType::Set (const char* NewPicture)
     return CSize;
 }
 
-void PictureType::GenTypePrefix (ostringstream& os) const
+void PictureType::GenTypePrefix (ostream& os) const
 {
     if (Sign != NoSign)
 	os << "unsigned ";
@@ -83,14 +83,14 @@ void PictureType::GenTypePrefix (ostringstream& os) const
     }
 }
 
-void PictureType::GenTypeSuffix (ostringstream& os) const
+void PictureType::GenTypeSuffix (ostream& os) const
 {
     // Only strings need an array suffix.
     if (_kind == PictureType::String)
 	os << " [" << CSize << "]";
 }
 
-void PictureType::GenReadFunction (ostringstream& os) const
+void PictureType::GenReadFunction (ostream& os) const
 {
     switch (_kind) {
 	case String:	os << "_ReadStringVar"; break;
@@ -100,7 +100,7 @@ void PictureType::GenReadFunction (ostringstream& os) const
     }
 }
 
-void PictureType::GenWriteFunction (ostringstream& os) const
+void PictureType::GenWriteFunction (ostream& os) const
 {
     switch (_kind) {
 	case String:	os << "_WriteStringVar"; break;
@@ -111,7 +111,7 @@ void PictureType::GenWriteFunction (ostringstream& os) const
 }
 
 // Returns true if a cast is needed, so that (...) can be written
-bool PictureType::GenCastFrom (ostringstream& os, const PictureType& pic) const
+bool PictureType::GenCastFrom (ostream& os, const PictureType& pic) const
 {
     if (_kind == pic._kind)
 	return false;
@@ -132,7 +132,7 @@ bool PictureType::GenCastFrom (ostringstream& os, const PictureType& pic) const
 }
 
 // Returns true if a cast is needed, so that (...) can be written
-bool PictureType::GenCastTo (ostringstream& os, const PictureType& pic) const
+bool PictureType::GenCastTo (ostream& os, const PictureType& pic) const
 {
     if (_kind == pic._kind)
 	return false;
@@ -154,7 +154,7 @@ bool PictureType::GenCastTo (ostringstream& os, const PictureType& pic) const
 
 // Writes type character, size of field, and number of digits after d.p.
 //	Used for creation of DBF files.
-void PictureType::GenSignature (ostringstream& os) const
+void PictureType::GenSignature (ostream& os) const
 {
     os << " ";
     if (IsNumeric())
@@ -166,7 +166,7 @@ void PictureType::GenSignature (ostringstream& os) const
     os << _text.size() << " " << nDigitsADP;
 }
 
-void PictureType::text_write (ostringstream& os) const
+void PictureType::text_write (ostream& os) const
 {
     os << _text;
 }

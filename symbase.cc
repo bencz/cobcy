@@ -22,7 +22,7 @@ CobolSymbol::~CobolSymbol (void) {}
 void CobolSymbol::SetName (const char* name)
 {
     _cName = _cobolName = name;
-    replace (_cName, '-', '_');	// C name made from Cobol name by converting dashes
+    replace (_cName.begin(), _cName.end(), '-', '_');	// C name made from Cobol name by converting dashes
     _cNameFull = _prefix;
     _cNameFull += _cName;
 }
@@ -45,7 +45,7 @@ void CobolSymbol::SetParent (const char* pname)
     }
 }
 
-void CobolSymbol::text_write (ostringstream& os) const
+void CobolSymbol::text_write (ostream& os) const
 {
     os << _cNameFull;
 }
@@ -60,16 +60,16 @@ SymbolTable::SymbolTable (void)
 
 auto SymbolTable::find (const key_type& key) const noexcept -> value_type
 {
-    auto ikey = lower_bound (_names, key);
+    auto ikey = lower_bound (_names.begin(), _names.end(), key);
     if (ikey == _names.end() || *ikey != key)
 	return nullptr;
-    return ibyi (ikey, _names, _syms)->get();
+    return (_syms.begin() + (ikey - _names.begin()))->get();
 }
 
 auto SymbolTable::insert (const key_type& key, value_type sym) -> value_type
 {
-    auto ikey = lower_bound (_names, key);
-    auto isym = ibyi (ikey, _names, _syms);
+    auto ikey = lower_bound (_names.begin(), _names.end(), key);
+    auto isym = _syms.begin() + (ikey - _names.begin());
     if (ikey == _names.end() || *ikey != key) {
 	_names.insert (ikey, key);
 	isym = _syms.emplace (isym, move(sym));
@@ -80,10 +80,10 @@ auto SymbolTable::insert (const key_type& key, value_type sym) -> value_type
 
 void SymbolTable::erase (const key_type& key)
 {
-    auto ikey = lower_bound (_names, key);
+    auto ikey = lower_bound (_names.begin(), _names.end(), key);
     if (ikey == _names.end() || *ikey != key)
 	return;
-    _syms.erase (ibyi (ikey, _names, _syms));
+    _syms.erase (_syms.begin() + (ikey - _names.begin()));
 }
 
 //----------------------------------------------------------------------

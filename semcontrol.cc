@@ -26,7 +26,7 @@ void GenParagraph (void)
     if (!label) {
 	DTRACE ("DBG: Inserting paragraph %s into symbol table.\n", id.ident.c_str());
 	label = g_Symbols.emplace<CobolLabel> (id.ident);
-	label->SetName (id.ident);
+	label->SetName (id.ident.c_str());
     } else {
 	if (label->Kind() == CS_Label && label->Undeclared)
 	    label->Undeclared = false;
@@ -46,7 +46,7 @@ void GenGoto (void)
     if (!label) {
 	DTRACE ("DBG: Forward declaring label %s\n", id.ident.c_str());
 	label = g_Symbols.emplace<CobolLabel> (id.ident);
-	label->SetName (id.ident);
+	label->SetName (id.ident.c_str());
 	label->Undeclared = true;
     }
     CurPar->GenJump (codef, label);
@@ -60,7 +60,7 @@ void GenPerform (void)
     if (!proc) {
 	DTRACE ("DBG: Forward declaring proc %s\n", eproc.ident.c_str());
 	proc = g_Symbols.emplace<CobolLabel> (eproc.ident);
-	proc->SetName (eproc.ident);
+	proc->SetName (eproc.ident.c_str());
 	proc->Undeclared = true;
     }
     if (count.ival > 1) {
@@ -251,11 +251,11 @@ void GenLoopInit (void)
 
     // Generate the x = 0 type assignment in the beginning of the loop
     // Note: no indent is generated.
-    PrintIdentifier (s_CurLoopVar, codef);
+    PrintIdentifier (s_CurLoopVar.c_str(), codef);
 
     codef << " = ";
     if (ival.kind == SE_Identifier)
-	PrintIdentifier (ival.ident, codef);
+	PrintIdentifier (ival.ident.c_str(), codef);
     else
 	PrintConstant (ival, codef);
     codef << "; ";
@@ -271,10 +271,10 @@ void GenLoopInit (void)
 void GenLoopCondition (void)
 {
     auto endval = PopIdentifier();
-    PrintIdentifier (s_CurLoopVar, codef);
+    PrintIdentifier (s_CurLoopVar.c_str(), codef);
     codef << " <= ";
     if (endval.kind == SE_Identifier)
-	PrintIdentifier (endval.ident, codef);
+	PrintIdentifier (endval.ident.c_str(), codef);
     else
 	PrintConstant (endval, codef);
     // Let GenLoopIncrement take care of the semicolon
@@ -287,10 +287,10 @@ void GenLoopIncrement (void)
     auto incr = PopIdentifier();
     // First, close the booleans
     codef << "; ";
-    PrintIdentifier (s_CurLoopVar, codef);
+    PrintIdentifier (s_CurLoopVar.c_str(), codef);
     codef << " += ";
     if (incr.kind == SE_Identifier)
-	PrintIdentifier (incr.ident, codef);
+	PrintIdentifier (incr.ident.c_str(), codef);
     else
 	PrintConstant (incr, codef);
     codef << ")\n";

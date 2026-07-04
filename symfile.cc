@@ -73,21 +73,21 @@ void CobolFile::SetKey (const char* keyname)
     _indexFileName += ".ndx";
 }
 
-void CobolFile::WriteIndexCName (ostringstream& os) const
+void CobolFile::WriteIndexCName (ostream& os) const
 {
     // The uppercased 'I' will ensure that no conflict with Cobol code
     //	occurs, since Cobcy translates everything to lowercase.
     os << GetCName() << "_Idx";
 }
 
-void CobolFile::text_write (ostringstream& os) const
+void CobolFile::text_write (ostream& os) const
 {
     CobolSymbol::text_write (os);
     if (IsDBF)
 	os << "->DataDesc";
 }
 
-void CobolFile::WriteOpenMode (ostringstream& os, OpenModeType mode) const
+void CobolFile::WriteOpenMode (ostream& os, OpenModeType mode) const
 {
     switch (mode) {
 	case OM_Input:		os << "\"rb\"";		break;
@@ -97,7 +97,7 @@ void CobolFile::WriteOpenMode (ostringstream& os, OpenModeType mode) const
     }
 }
 
-void CobolFile::GenRecordSignature (ostringstream& os) const
+void CobolFile::GenRecordSignature (ostream& os) const
 {
     const CobolRecord* rec;
     if (!_recordName.empty() && (rec = LookupIdentifier<CobolRecord> (_recordName))) {
@@ -108,7 +108,7 @@ void CobolFile::GenRecordSignature (ostringstream& os) const
 	WriteError ("file %s is not associated with any record signature", GetFullCName().c_str());
 }
 
-void CobolFile::GenKeySignature (ostringstream& os) const
+void CobolFile::GenKeySignature (ostream& os) const
 {
     const CobolVar* var;
     if (!_recordKey.empty() && (var = LookupIdentifier<CobolVar> (_recordKey))) {
@@ -128,7 +128,7 @@ void CobolFile::AssociateRecord (void) const
 	rec->AssociateWithStream (this);
 }
 
-void CobolFile::GenDeclare (ostringstream& os) const
+void CobolFile::GenDeclare (ostream& os) const
 {
     GenIndent();
     assert (!NestingLevel);
@@ -146,7 +146,7 @@ void CobolFile::GenDeclare (ostringstream& os) const
     }
 }
 
-void CobolFile::GenOpen (ostringstream& os, OpenModeType mode)
+void CobolFile::GenOpen (ostream& os, OpenModeType mode)
 {
     GenIndent();
     if (!Open) {
@@ -190,7 +190,7 @@ void CobolFile::GenOpen (ostringstream& os, OpenModeType mode)
     }
 }
 
-void CobolFile::GenFlush (ostringstream& os) const
+void CobolFile::GenFlush (ostream& os) const
 {
     GenIndent();
     if (IsDBF)
@@ -205,7 +205,7 @@ void CobolFile::GenFlush (ostringstream& os) const
     }
 }
 
-void CobolFile::GenSeek (ostringstream& os) const
+void CobolFile::GenSeek (ostream& os) const
 {
     // Outright stop any attempt to seek in sequential mode
     if (AccessMode == AM_Sequential)
@@ -237,7 +237,7 @@ void CobolFile::GenSeek (ostringstream& os) const
     }
 }
 
-void CobolFile::GenClose (ostringstream& os)
+void CobolFile::GenClose (ostream& os)
 {
     if (Open) {
 	if (Changed) {
@@ -273,13 +273,13 @@ void CobolFile::GenClose (ostringstream& os)
     }
 }
 
-void CobolFile::GenEOFCheck (ostringstream& os) const
+void CobolFile::GenEOFCheck (ostream& os) const
 {
     GenIndent();
     os << "if (feof (" << *this << "))\n";
 }
 
-void CobolFile::GenWriteData (ostringstream& os, const CobolData* data) const
+void CobolFile::GenWriteData (ostream& os, const CobolData* data) const
 {
     string streamName = GetFullCName();
     if (IsDBF)
@@ -287,11 +287,11 @@ void CobolFile::GenWriteData (ostringstream& os, const CobolData* data) const
     if (!data)
 	data = LookupIdentifier<CobolData> (_recordName);
     if (data)
-	data->GenWrite (os, streamName);
+	data->GenWrite (os, streamName.c_str());
     Changed = true;
 }
 
-void CobolFile::GenReadData (ostringstream& os, const CobolData* data) const
+void CobolFile::GenReadData (ostream& os, const CobolData* data) const
 {
     string streamName = GetFullCName();
     if (IsDBF)
@@ -299,10 +299,10 @@ void CobolFile::GenReadData (ostringstream& os, const CobolData* data) const
     if (!data)
 	data = LookupIdentifier<CobolData> (_recordName);
     if (data)
-	data->GenRead (os, streamName);
+	data->GenRead (os, streamName.c_str());
 }
 
-void CobolFile::GenReadEnd (ostringstream& os) const
+void CobolFile::GenReadEnd (ostream& os) const
 {
     if (NewlineFlag) {
 	GenIndent();
@@ -314,7 +314,7 @@ void CobolFile::GenReadEnd (ostringstream& os) const
     }
 }
 
-void CobolFile::GenWriteEnd (ostringstream& os) const
+void CobolFile::GenWriteEnd (ostream& os) const
 {
     if (NewlineFlag) {
 	GenIndent();
@@ -326,7 +326,7 @@ void CobolFile::GenWriteEnd (ostringstream& os) const
     }
 }
 
-void CobolFile::GenSetupForAppend (ostringstream& os) const
+void CobolFile::GenSetupForAppend (ostream& os) const
 {
     if (IsDBF) {
 	GenIndent();
